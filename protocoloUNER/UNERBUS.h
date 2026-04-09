@@ -81,7 +81,7 @@ void UNERBUS_ResetNewData(_sUNERBUSHandle *aBus);
 void UNERBUS_Task(_sUNERBUSHandle *aBus);
 
 void UNERBUS_Timeout(_sUNERBUSHandle *aBus);
-
+//no implementada en el archivo.c
 void UNERBUS_AttachOnDataReady(void (*aOnDataReady)(_sUNERBUSHandle *aBus, uint8_t iStartData));
 
 

@@ -2,7 +2,7 @@
  * UNERBUS.c
  *
  * Created: 7/4/2026 04:15:12
- *  Author: brian
+ *  Author: German
  */ 
 #include "UNERBUS.h"
 #include <stdlib.h>
@@ -86,13 +86,13 @@ static void UNERBUS_DecodeHeader(_sUNERBUSHandle *aBus){
 }
 
 void UNERBUS_Init(_sUNERBUSHandle *aBus){
-	aBus->rx.header = 0;
-	aBus->rx.iRead = 0;
-	aBus->rx.iWrite = 0;
-	aBus->rx.newData = 0;
-	aBus->tx.iRead = 0;
-	aBus->tx.iWrite = 0;
-	aBus->iiTXw = 6;
+	aBus->rx.header = 0;	//maquina de estados esperando U
+	aBus->rx.iRead = 0;		//inilizacion del indice del buffer circular de recepcion
+	aBus->rx.iWrite = 0;	//inilizacion del indice del buffer circular de recepcion
+	aBus->rx.newData = 0;	//flag de recepcion	 
+	aBus->tx.iRead = 0;		//inilizacion del indice del buffer circular de transmision
+	aBus->tx.iWrite = 0;	//inilizacion del indice del buffer circular de transmision
+	aBus->iiTXw = 6;		// indice aux para escribir despues de la cabecera
 }
 
 
@@ -178,7 +178,7 @@ void UNERBUS_SendToBuf(_sUNERBUSHandle *aBus, uint8_t cmdID, uint8_t lenCMD, uin
 
 void UNERBUS_ReceiveByte(_sUNERBUSHandle *aBus, uint8_t value){
 	aBus->rx.buf[aBus->rx.iWrite++] = value;
-	aBus->rx.iWrite &= aBus->rx.maxIndexRingBuf;
+	aBus->rx.iWrite &= aBus->rx.maxIndexRingBuf;	//Controlamos el desborde
 }
 
 void UNERBUS_ReceiveBuf(_sUNERBUSHandle *aBus, uint8_t *buf, uint8_t lenBuf){
@@ -304,13 +304,14 @@ void UNERBUS_MoveIndexRead(_sUNERBUSHandle *aBus, int8_t newIndexRead){
 }
 
 void UNERBUS_ResetNewData(_sUNERBUSHandle *aBus){
+	//no se usa cuando funciona en modo callback
 	aBus->rx.newData = 0;
 }
 
 void UNERBUS_Task(_sUNERBUSHandle *aBus){
 	if(aBus->rx.iRead != aBus->rx.iWrite)
 	UNERBUS_DecodeHeader(aBus);
-	
+	//primer verificacion de que se halla realizado la asignacion de la funcion al puntero
 	if(aBus->WriteUSARTByte != NULL){
 		if(aBus->tx.iRead != aBus->tx.iWrite){
 			if(aBus->WriteUSARTByte(aBus->tx.buf[aBus->tx.iRead])){
