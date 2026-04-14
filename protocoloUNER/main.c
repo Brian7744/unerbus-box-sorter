@@ -166,8 +166,7 @@ void taskTest(){
 		break;
 
 		case TEST_SEND_ALIVE:
-		//Bus.iiTXw = (Bus.tx.iWrite + 7) & Bus.tx.maxIndexRingBuf;
-		PORTB |= _BV(LED_Testigo_1);
+		Bus.iiTXw = (Bus.tx.iWrite + 7) & Bus.tx.maxIndexRingBuf;  // anclar siempre para cmd sin payload
 		UNERBUS_Send(&Bus, 0xF0, 0);
 		flag_alive_ok = 0;
 		test_state = TEST_WAIT_ALIVE;
@@ -184,7 +183,7 @@ void taskTest(){
 		break;
 
 		case TEST_SEND_START:
-		//Bus.iiTXw = (Bus.tx.iWrite + 7) & Bus.tx.maxIndexRingBuf;
+		Bus.iiTXw = (Bus.tx.iWrite + 7) & Bus.tx.maxIndexRingBuf;
 		UNERBUS_Send(&Bus, 0x50, 0);
 		flag_config_ok = 0;
 		test_state = TEST_WAIT_CONFIG;
@@ -219,11 +218,27 @@ void onData(_sUNERBUSHandle *bus, uint8_t iStart) {
 
 	uint8_t cmd = UNERBUS_GetUInt8(bus);
 
-	if(cmd == 0xF0){
-		uint8_t data = UNERBUS_GetUInt8(bus);
+	switch(cmd){
 
-		if(data == 0x0D){
-			PORTB |= _BV(LED_Testigo);
+		case 0xF0: {
+			uint8_t data = UNERBUS_GetUInt8(bus);
+
+			if(data == 0x0D){
+				PORTB |= _BV(LED_Testigo);
+				flag_alive_ok = 1;
+			}
+			break;
+		}
+
+		case 0x50: {
+			// config: vel + 3 salidas
+			vel = UNERBUS_GetUInt8(bus);
+			s0  = UNERBUS_GetUInt8(bus);
+			s1  = UNERBUS_GetUInt8(bus);
+			s2  = UNERBUS_GetUInt8(bus);
+
+			flag_config_ok = 1;
+			break;
 		}
 	}
 }
@@ -266,16 +281,11 @@ int main(void)
 			GPIOR0 &= ~_BV(ok_2_ms);
 
 			taskHeartbeat();
+			
+			taskTest();
 
-			tiempo++;
-
-			if (tiempo >= 1000){
-				tiempo = 0;
-				Bus.iiTXw = (Bus.tx.iWrite + 7) & Bus.tx.maxIndexRingBuf;  // anclar siempre para cmd sin payload
-				UNERBUS_Send(&Bus, 0x50, 0);
-				PORTB ^= (1 << LED_Testigo_1);  // toggle para ver que envía
-			}
 		}
 	}
 }
+
 

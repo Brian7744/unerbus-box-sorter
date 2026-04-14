@@ -28,23 +28,13 @@ Discarded input sections
  .text          0x00000000        0x0 main.o
  .data          0x00000000        0x0 main.o
  .bss           0x00000000        0x0 main.o
- .text.taskTest
-                0x00000000       0xc8 main.o
  .text.send_alive
                 0x00000000        0xe main.o
  .text.taskButton
                 0x00000000       0x44 main.o
- .bss.timer.1747
-                0x00000000        0x2 main.o
  .bss.debounce.1743
                 0x00000000        0x1 main.o
  .data.lastState.1742
-                0x00000000        0x1 main.o
- .bss.flag_config_ok
-                0x00000000        0x1 main.o
- .bss.flag_alive_ok
-                0x00000000        0x1 main.o
- .bss.test_state
                 0x00000000        0x1 main.o
  .text          0x00000000        0x0 UNERBUS.o
  .data          0x00000000        0x0 UNERBUS.o
@@ -270,7 +260,7 @@ END GROUP
 .rela.plt
  *(.rela.plt)
 
-.text           0x00000000      0x4fe
+.text           0x00000000      0x5ea
  *(.vectors)
  .vectors       0x00000000       0x68 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega328p/avr5/crtatmega328p.o
                 0x00000000                __vector_default
@@ -360,57 +350,60 @@ END GROUP
  .text.uart_write
                 0x000000b4       0x16 main.o
                 0x000000b4                uart_write
- .text.onData   0x000000ca       0x24 main.o
+ .text.onData   0x000000ca       0x5e main.o
                 0x000000ca                onData
  .text.__vector_14
-                0x000000ee       0x58 main.o
-                0x000000ee                __vector_14
+                0x00000128       0x58 main.o
+                0x00000128                __vector_14
  .text.__vector_18
-                0x00000146       0x50 main.o
-                0x00000146                __vector_18
+                0x00000180       0x50 main.o
+                0x00000180                __vector_18
  .text.InitTMR0
-                0x00000196       0x16 main.o
-                0x00000196                InitTMR0
+                0x000001d0       0x16 main.o
+                0x000001d0                InitTMR0
  .text.InitUSART0
-                0x000001ac       0x20 main.o
-                0x000001ac                InitUSART0
+                0x000001e6       0x20 main.o
+                0x000001e6                InitUSART0
  .text.InitPort
-                0x000001cc       0x14 main.o
-                0x000001cc                InitPort
+                0x00000206       0x14 main.o
+                0x00000206                InitPort
  .text.taskHeartbeat
-                0x000001e0       0x1e main.o
-                0x000001e0                taskHeartbeat
- .text.main     0x000001fe       0x86 main.o
-                0x000001fe                main
+                0x0000021a       0x1e main.o
+                0x0000021a                taskHeartbeat
+ .text.taskTest
+                0x00000238       0xdc main.o
+                0x00000238                taskTest
+ .text.main     0x00000314       0x5c main.o
+                0x00000314                main
  .text._txPutByte
-                0x00000284       0x1a UNERBUS.o
+                0x00000370       0x1a UNERBUS.o
  .text.UNERBUS_DecodeHeader
-                0x0000029e       0xf2 UNERBUS.o
+                0x0000038a       0xf2 UNERBUS.o
  .text.UNERBUS_Init
-                0x00000390       0x14 UNERBUS.o
-                0x00000390                UNERBUS_Init
+                0x0000047c       0x14 UNERBUS.o
+                0x0000047c                UNERBUS_Init
  .text.UNERBUS_Send
-                0x000003a4       0xbc UNERBUS.o
-                0x000003a4                UNERBUS_Send
+                0x00000490       0xbc UNERBUS.o
+                0x00000490                UNERBUS_Send
  .text.UNERBUS_ReceiveByte
-                0x00000460       0x1a UNERBUS.o
-                0x00000460                UNERBUS_ReceiveByte
+                0x0000054c       0x1a UNERBUS.o
+                0x0000054c                UNERBUS_ReceiveByte
  .text.UNERBUS_GetUInt8
-                0x0000047a       0x1c UNERBUS.o
-                0x0000047a                UNERBUS_GetUInt8
+                0x00000566       0x1c UNERBUS.o
+                0x00000566                UNERBUS_GetUInt8
  .text.UNERBUS_Task
-                0x00000496       0x44 UNERBUS.o
-                0x00000496                UNERBUS_Task
+                0x00000582       0x44 UNERBUS.o
+                0x00000582                UNERBUS_Task
  .text.UNERBUS_Timeout
-                0x000004da       0x14 UNERBUS.o
-                0x000004da                UNERBUS_Timeout
- .text.libgcc   0x000004ee        0xc c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_tablejump2.o)
-                0x000004ee                __tablejump2__
-                0x000004fa                . = ALIGN (0x2)
+                0x000005c6       0x14 UNERBUS.o
+                0x000005c6                UNERBUS_Timeout
+ .text.libgcc   0x000005da        0xc c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_tablejump2.o)
+                0x000005da                __tablejump2__
+                0x000005e6                . = ALIGN (0x2)
  *(.fini9)
- .fini9         0x000004fa        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
-                0x000004fa                _exit
-                0x000004fa                exit
+ .fini9         0x000005e6        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
+                0x000005e6                _exit
+                0x000005e6                exit
  *(.fini9)
  *(.fini8)
  *(.fini8)
@@ -429,11 +422,11 @@ END GROUP
  *(.fini1)
  *(.fini1)
  *(.fini0)
- .fini0         0x000004fa        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
+ .fini0         0x000005e6        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/avr8/avr8-gnu-toolchain/bin/../lib/gcc/avr/5.4.0/avr5\libgcc.a(_exit.o)
  *(.fini0)
-                0x000004fe                _etext = .
+                0x000005ea                _etext = .
 
-.data           0x00800100        0x4 load address 0x000004fe
+.data           0x00800100        0x4 load address 0x000005ea
                 0x00800100                PROVIDE (__data_start, .)
  *(.data)
  *(.data*)
@@ -447,30 +440,41 @@ END GROUP
                 0x00800104                _edata = .
                 0x00800104                PROVIDE (__data_end, .)
 
-.bss            0x00800104       0x9f
+.bss            0x00800104       0xa4
                 0x00800104                PROVIDE (__bss_start, .)
  *(.bss)
  *(.bss*)
- .bss.w         0x00800104        0x4 UNERBUS.o
+ .bss.timer.1747
+                0x00800104        0x2 main.o
+ .bss.flag_config_ok
+                0x00800106        0x1 main.o
+                0x00800106                flag_config_ok
+ .bss.flag_alive_ok
+                0x00800107        0x1 main.o
+                0x00800107                flag_alive_ok
+ .bss.test_state
+                0x00800108        0x1 main.o
+                0x00800108                test_state
+ .bss.w         0x00800109        0x4 UNERBUS.o
  *(COMMON)
- COMMON         0x00800108       0x9b main.o
-                0x00800108                vel
-                0x00800109                s1
-                0x0080010a                s0
-                0x0080010b                countOnHB
-                0x0080010c                rxBuffer
-                0x0080014c                txBuffer
-                0x0080018c                s2
-                0x0080018d                Bus
-                0x008001a3                PROVIDE (__bss_end, .)
-                0x000004fe                __data_load_start = LOADADDR (.data)
-                0x00000502                __data_load_end = (__data_load_start + SIZEOF (.data))
+ COMMON         0x0080010d       0x9b main.o
+                0x0080010d                vel
+                0x0080010e                s1
+                0x0080010f                s0
+                0x00800110                countOnHB
+                0x00800111                rxBuffer
+                0x00800151                txBuffer
+                0x00800191                s2
+                0x00800192                Bus
+                0x008001a8                PROVIDE (__bss_end, .)
+                0x000005ea                __data_load_start = LOADADDR (.data)
+                0x000005ee                __data_load_end = (__data_load_start + SIZEOF (.data))
 
-.noinit         0x008001a3        0x0
+.noinit         0x008001a8        0x0
                 [!provide]                PROVIDE (__noinit_start, .)
  *(.noinit*)
                 [!provide]                PROVIDE (__noinit_end, .)
-                0x008001a3                _end = .
+                0x008001a8                _end = .
                 [!provide]                PROVIDE (__heap_start, .)
 
 .eeprom         0x00810000        0x0
@@ -546,11 +550,11 @@ END GROUP
 .debug_pubnames
  *(.debug_pubnames)
 
-.debug_info     0x00000000     0x16a3
+.debug_info     0x00000000     0x16e7
  *(.debug_info .gnu.linkonce.wi.*)
  .debug_info    0x00000000      0x5f4 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega328p/avr5/crtatmega328p.o
- .debug_info    0x000005f4      0x691 main.o
- .debug_info    0x00000c85      0xa1e UNERBUS.o
+ .debug_info    0x000005f4      0x6d5 main.o
+ .debug_info    0x00000cc9      0xa1e UNERBUS.o
 
 .debug_abbrev   0x00000000      0xa70
  *(.debug_abbrev)
@@ -558,11 +562,11 @@ END GROUP
  .debug_abbrev  0x000005a2      0x224 main.o
  .debug_abbrev  0x000007c6      0x2aa UNERBUS.o
 
-.debug_line     0x00000000      0xbb5
+.debug_line     0x00000000      0xbc1
  *(.debug_line .debug_line.* .debug_line_end)
  .debug_line    0x00000000      0x134 C:/Program Files (x86)/Atmel/Studio/7.0/Packs/atmel/ATmega_DFP/1.7.374/gcc/dev/atmega328p/avr5/crtatmega328p.o
- .debug_line    0x00000134      0x38c main.o
- .debug_line    0x000004c0      0x6f5 UNERBUS.o
+ .debug_line    0x00000134      0x398 main.o
+ .debug_line    0x000004cc      0x6f5 UNERBUS.o
 
 .debug_frame    0x00000000      0x3b4
  *(.debug_frame)
@@ -577,10 +581,10 @@ END GROUP
  .debug_str     0x00000572      0x1c8 UNERBUS.o
                                 0x427 (size before relaxing)
 
-.debug_loc      0x00000000      0xd18
+.debug_loc      0x00000000      0xcf3
  *(.debug_loc)
- .debug_loc     0x00000000      0x2f9 main.o
- .debug_loc     0x000002f9      0xa1f UNERBUS.o
+ .debug_loc     0x00000000      0x2d4 main.o
+ .debug_loc     0x000002d4      0xa1f UNERBUS.o
 
 .debug_macinfo
  *(.debug_macinfo)
