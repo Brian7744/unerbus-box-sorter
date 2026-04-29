@@ -1,7 +1,7 @@
 /*
  * UNERBUS.c
  * Libreria de comunicacion protocolo UNER
- * Reescrita - diseño limpio sin iiTXw conflictivo
+ * Reescrita - diseniado limpio sin iiTXw conflictivo
  */
 #include "UNERBUS.h"
 #include <stdlib.h>
