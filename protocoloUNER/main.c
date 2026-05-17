@@ -4,7 +4,7 @@
  * Created: 7/4/2026 03:59:02
  * Author : brian
  *
- * Stack de comunicacion: UNERBUS directo (sin capa Comm)
+ * Stack de comunicacion: UNERBUS directo
  * Clasificacion: FIFO propia con campo stage por caja
  * Actuadores:    Actuator de Luciano
  */
@@ -58,7 +58,7 @@ typedef struct {
 	uint8_t stage;
 } caja_t;
 
-/* Lista de cajas en transito (mismo concepto que Classifier de Luciano) */
+/* Lista de cajas en transito */
 #define FIFO_SIZE 32
 typedef struct {
 	caja_t  buf[FIFO_SIZE];
@@ -98,7 +98,6 @@ void    InitUSART0(void);
 void    InitTMR0(void);
 void    InitPort(void);
 void    taskHeartbeat(void);
-void    taskButton(void);
 uint8_t uart_write(uint8_t b);
 void    onData(_sUNERBUSHandle *bus, uint8_t iStart);
 void    taskControl(void);
@@ -173,8 +172,6 @@ void InitUSART0(void){
 
 void InitPort(void){
 	DDRB |=  (1 << LED_HB) | (1 << LED_Testigo) | (1 << LED_Testigo_1);
-	DDRD &= ~(1 << BTN_ALIVE);
-	PORTD |=  (1 << BTN_ALIVE);
 }
 
 //=====================================================================
@@ -189,24 +186,6 @@ void taskHeartbeat(void){
 	}
 }
 
-//=====================================================================
-// Boton (disponible para debug)
-//=====================================================================
-void taskButton(void){
-	static uint8_t lastState = 1;
-	static uint8_t debounce  = 0;
-	uint8_t currentState = (PIND & (1 << BTN_ALIVE)) ? 1 : 0;
-	if(currentState != lastState){
-		debounce++;
-		if(debounce > 5){
-			if(lastState == 1 && currentState == 0) send_alive();
-			lastState = currentState;
-			debounce  = 0;
-		}
-	} else {
-		debounce = 0;
-	}
-}
 
 //=====================================================================
 // MEF startup: alive -> start -> espera config
@@ -455,7 +434,7 @@ void procesarSensor(uint8_t outNum){
 // procesarSensores: lee todos los pares del payload
 // Delega en procesarSensor solo cuando irState == 1
 // Sin deteccion de flancos — el simulador garantiza un evento
-// por presencia de caja, igual que en la solucion de Luciano
+// por presencia de caja
 //=====================================================================
 void procesarSensores(_sUNERBUSHandle *bus, uint8_t payload_len){
 
@@ -574,4 +553,6 @@ int main(void){
 			else             taskSystem();
 		}
 	}
+	
+	
 }
